@@ -1,10 +1,11 @@
 ---
 layout: post
 title: Android Framework之Binder原理分析
-tags: Framework
+description: "深入剖析 Android Framework 跨进程通信机制 Binder 的底层原理，对比传统 Linux IPC 两次拷贝与 mmap 内存映射一次拷贝，详解 Binder 驱动模型、代理模式与 AIDL。"
+tags: [源码分析, framework]
 categories: Android
 date: 2019-07-08
---- 
+---
 
 Binder是Android Framework层一个不可或缺的存在，了解Framework的前提必须先掌握Binder原理，它是Android进程间通信的一种方式，我们在应用程序使用的四大组件，可以运行在同一个进程，也可以运行在不同进程，进程之间通信就依赖Binder，另外我们之前了解到的系统服务，像AMS、PMS、WMS等都是基于Binder IPC 进行通信的。
 
@@ -21,7 +22,7 @@ Linux系统对于进程空间的划分，主要分为用户空间和内核空间
 
 操作系统中，进程与进程间的内存是不共享的，即A 进程无法直接访问 B 进程的数据，B进程也无法访问A进程的数据，如果双方要进行通信，就必须采用特殊的通信机制，即IPC，传统的Linux通信原理可以用下面这张图表示：
 
-![image-20220902182418616](https://tva1.sinaimg.cn/large/e6c9d24ely1h5sfo5sy9yj20yd0oego8.jpg)
+![传统 Linux IPC 跨进程两次数据拷贝示意图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5sfo5sy9yj20yd0oego8.jpg)
 
 上面两个进程如果按照传统IPC进程一次通信的话，步骤如下：
 
@@ -39,7 +40,7 @@ Linux系统对于进程空间的划分，主要分为用户空间和内核空间
 
 内存映射的实现过程主要是通过`Linux`系统下的系统调用函数：`mmap（）`，该函数可以创建一块虚拟的内存区域，并且将这块内存区域与共享对象之间建立映射关系
 
-![image-20220902184457738](https://tva1.sinaimg.cn/large/e6c9d24ely1h5sg9n4v5oj20nr0gq3zz.jpg)
+![Linux mmap 内存映射原理示意图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5sg9n4v5oj20nr0gq3zz.jpg)
 
 这样以来，就会发现不但减少了数据拷贝的次数，也提高了用户空间和内核空间之间的高校交互，而且用内存读写代替了I/O读写，提高文件读取效率。
 
@@ -49,7 +50,7 @@ Linux系统对于进程空间的划分，主要分为用户空间和内核空间
 
 传统的IPC通信需要两次拷贝，但是Android为了提高效率，就借助上面提到的内存映射，即将用户空间的一块内存区域映射到内核空间。映射关系建立后，用户对这块内存区域的修改可以直接反应到内核空间；反之内核空间对这段区域的修改也能直接反应到用户空间。我们看下面这张图：
 
-![image-20220902190328270](https://tva1.sinaimg.cn/large/e6c9d24ely1h5sgswloltj20wk0noq61.jpg)
+![Android Binder 基于内存映射的一次数据拷贝通信示意图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5sgswloltj20wk0noq61.jpg)
 
 它的通信过程大体是这样：
 
@@ -61,7 +62,7 @@ Linux系统对于进程空间的划分，主要分为用户空间和内核空间
 
 在Android中，一次完整的进程间通信，通信的双方我们称为客户端进程和服务端进程，由于进程隔离机制，要实现两者通信就需要借助Binder驱动。它是基于C/S 架构，由一系列组件组成，包括Client、Server、ServiceManager、Binder驱动，其中 Client、Server、Service Manager 运行在用户空间，Binder 驱动运行在内核空间。其中 Service Manager 和 Binder 驱动由系统提供，而 Client、Server 由应用程序来实现。Client、Server 和 ServiceManager 均是通过系统调用 open、mmap 和 ioctl 来访问设备文件 /dev/binder，从而实现与 Binder 驱动的交互来间接的实现跨进程通信。
 
-![image-20220902192250013](https://tva1.sinaimg.cn/large/e6c9d24ely1h5shd1tsfej212d0ib75x.jpg)
+![Android Binder C/S 架构与驱动交互模型图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5shd1tsfej212d0ib75x.jpg)
 
 从上面我们大致梳理出Binder的大体过程:
 
@@ -81,7 +82,7 @@ Linux系统对于进程空间的划分，主要分为用户空间和内核空间
 
 当Client进程想要获取Server进程的数据对象时，并不是真的会返回对象给Client进程，而是返回一个和目标对象一模一样的代理对象，这个代理对象有着和目标对象一样的方法，当Client进程获取服务请求，调用对应的方法，这时候代理对象会利用Binder驱动找到真的Binder对象，并通知Server进程调用目标方法。并把结果返回给代理对象的Binder驱动，然后转发给Client进程，一次通信就完成了。
 
-![image-20220902193902307](https://tva1.sinaimg.cn/large/e6c9d24ely1h5shtwlgcrj20x507fjs6.jpg)
+![Binder 代理对象与真实对象跨进程调用流程图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5shtwlgcrj20x507fjs6.jpg)
 
 综上，Client进程的操作其实是对代理对象的操作，代理对象利用Binder驱动找到真正的Binder实体，然后通知Server进程调用对应的目标方法完成操作。
 

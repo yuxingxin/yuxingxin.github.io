@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Andriod源码之IntentService用法与原理
+title: Android源码之IntentService用法与原理
+description: "深入分析 Android IntentService 的源码与工作流程，理解其如何借助 HandlerThread 与 ServiceHandler 在子线程串行处理异步 Intent 任务并在完成后自动停止。"
 tags: 源码分析
 categories: Android
 date: 2015-07-28

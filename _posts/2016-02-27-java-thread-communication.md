@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Java多线程之线程通信
+description: "剖析 Java 多线程通信的核心方案，包含 wait/notify 等待通知机制、生产者-消费者模型实现，以及 ThreadLocal 线程本地变量的创建与使用原理。"
 tags: 多线程
 categories: Java
 date: 2016-02-27

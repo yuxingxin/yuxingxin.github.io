@@ -1,6 +1,7 @@
 ---
 layout: post
 title: JavaScript基础之异步编程演进
+description: "梳理 JavaScript 异步编程的完整演进路径，对比回调函数、Promise、Generator 结合 thunk/co 函数库，以及 async/await 语法糖的原理与使用方式。"
 tags: Asynchronous
 categories: JavaScript
 date: 2018-03-22

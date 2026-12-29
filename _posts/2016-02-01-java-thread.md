@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Java多线程之基础
+description: "系统梳理 Java 多线程基础知识，包括进程与线程概念、Thread/Runnable 创建方式、守护线程、sleep/join/interrupt 常用方法以及线程池基础用法。"
 tags: 多线程
 categories: Java
 date: 2016-02-01

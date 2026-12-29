@@ -1,6 +1,7 @@
 ---
 layout: post
 title: 西安GDG上关于主题[当Android遇上RxJava]的分享总结
+description: "回顾在西安 GDG 的「当 Android 遇上 RxJava」技术分享，系统梳理 ReactiveX 与 RxJava 核心概念、常用操作符、扩展生态及 Android 异步编程应用场景。"
 tags: RxJava
 categories: Android
 date: 2016-01-10

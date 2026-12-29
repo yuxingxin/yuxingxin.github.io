@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Android构建流程分析
+description: "深入分析 Android APK 的文件组成与完整构建打包流程，对照官方与早期构建流程图拆解从源码、资源编译到 Dex 生成、签名对齐的各个关键工具与中间产物。"
 tags: build
 categories: Android
 date: 2019-03-20
@@ -20,11 +21,11 @@ date: 2019-03-20
 
 ## 构建流程
 
-![](https://tva1.sinaimg.cn/large/e6c9d24ely1h5bxs1rdr1j20qe0tomz2.jpg)
+![Android 官方 APK 构建流程图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5bxs1rdr1j20qe0tomz2.jpg)
 
 上面这张图是现在的官方构建流程图，但是不够详细，下面这个是早期的android构建流程图，看起来更清楚一些，图中绿色标注为其中用到的相应工具，蓝色代表的是中间生成的各类文件类型：
 
-![](https://tva1.sinaimg.cn/large/e6c9d24ely1h5bwj82sjbj20ew0oiab0.jpg)
+![Android 早期构建流程工具与中间产物图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5bwj82sjbj20ew0oiab0.jpg)
 
 我们的应用程序通常由这几部分组成
 
@@ -51,7 +52,7 @@ date: 2019-03-20
 
 更细致的分析我们通过另外一张图可以了解：
 
-![](https://tva1.sinaimg.cn/large/e6c9d24ely1h5bwybxh9fj20rl0u3dk9.jpg)
+![Android 应用编译打包详细流程图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5bwybxh9fj20rl0u3dk9.jpg)
 
 接下来我们先准备上面需要构建的几类文件，然后结合这张图分析下具体流程：
 

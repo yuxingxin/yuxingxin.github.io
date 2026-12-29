@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Android三方开源库之RxJava3源码分析
+description: "结合 RxJava 3 源码剖析响应式编程框架的底层工作原理，拆解 Single.just、Map 操作符、Dispose 取消订阅机制以及 subscribeOn/observeOn 线程切换实现。"
 tags: 源码分析
 categories: Android
 date: 2020-07-26

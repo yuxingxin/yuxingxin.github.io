@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Android Framework源码分析之View的绘制流程
+description: "深入分析 Android Framework 中 View 的绘制流程，追踪 ViewRootImpl 的 requestLayout 调用链，并解答硬件加速、invalidate 与 postInvalidate 区别及子线程更新 UI 问题。"
 tags: 源码分析 framework
 categories: Android
 date: 2019-06-13

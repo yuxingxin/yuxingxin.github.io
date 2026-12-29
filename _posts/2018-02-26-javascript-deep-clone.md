@@ -1,6 +1,7 @@
 ---
 layout: post
 title: JavaScript基础之对象深浅拷贝原理以及实现
+description: "讲解 JavaScript 对象浅拷贝与深拷贝的区别与实现方案，涵盖 Object.assign、扩展运算符、concat/slice、JSON 序列化及手写递归深拷贝的改进思路。"
 tags: 数据类型
 categories: JavaScript
 date: 2018-02-26

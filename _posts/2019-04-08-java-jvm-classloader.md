@@ -1,6 +1,7 @@
 ---
 layout: post
 title: JVM类加载机制及类加载器
+description: "剖析 JVM 类加载时机与加载、验证、准备、解析、初始化五个完整阶段，并结合源码深入理解类加载器体系与双亲委派机制的工作原理。"
 tags: JVM
 categories: Java
 date: 2019-04-08
@@ -31,7 +32,7 @@ date: 2019-04-08
 
 JVM加载类的过程分为这么几个阶段：加载、验证、准备、解析、初始化。
 
-![](https://tva1.sinaimg.cn/large/e6c9d24ely1h5faseft9ij20p70d9dhn.jpg)
+![JVM 类加载生命周期流程图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5faseft9ij20p70d9dhn.jpg)
 
 ### 加载
 
@@ -185,7 +186,7 @@ class TestMain {
 
 它的工作过程是：如果一个类加载器收到了类加载的请求，他首先不会自己去尝试加载这个类，而是把这个请求委派给父类加载器去完成，每一个层次的类加载器都是如此，因此所有的加载请求最终都应该传递到顶层的启动类加载器中，只有当父类加载器自己无法完成这个加载请求，子加载器才会尝试自己去加载。
 
-![](https://tva1.sinaimg.cn/large/e6c9d24ely1h5fdc4c11ej20oe0kntaq.jpg)
+![Java 类加载器双亲委派模型示意图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5fdc4c11ej20oe0kntaq.jpg)
 
 这一点我们可以通过JDK源代码看出
 

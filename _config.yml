@@ -9,7 +9,7 @@ theme: jekyll-theme-chirpy
 lang: zh-CN
 
 # Change to your timezone › https://zones.arilyn.cc
-timezone:
+timezone: Asia/Shanghai
 
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
@@ -19,7 +19,7 @@ title: yuxingxin # the main title
 tagline: Just Keep Sharing # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  yuxingxin's blog
+  yuxingxin 的个人站点，独立 Builder 与 AI 探索者。专注从 0 到 1 打造有长期价值的产品，持续分享 AI 探索赋能、全栈实践及 Android、Java、JavaScript 等技术沉淀。
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -40,9 +40,18 @@ social:
     # The first element serves as the copyright owner's link
     - https://twitter.com/yuxingxin # change to your Twitter homepage
     - https://github.com/yuxingxin # change to your GitHub homepage
+    - https://www.zhihu.com/yuxingxin
+    - https://skimgrid.com
     # Uncomment below to add more social links
     # - https://www.facebook.com/username
     # - https://www.linkedin.com/in/username
+
+author:
+  name: yuxingxin
+  url: https://yuxingxin.github.io/about/
+  twitter: yuxingxin
+
+logo: /assets/img/favicons/web-app-manifest-512x512.png
 
 # Site Verification Settings
 webmaster_verifications:
@@ -102,7 +111,7 @@ avatar: https://p26-passport.byteacctimg.com/img/user-avatar/48ea01ce7b18b0e8c33
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.
-social_preview_image: https://p26-passport.byteacctimg.com/img/user-avatar/48ea01ce7b18b0e8c3332207950bc317~300x300.image# string, local or CORS resources
+social_preview_image: /assets/img/og-cover.png # string, local or CORS resources
 
 # boolean type, the global switch for TOC in posts.
 toc: true
@@ -215,6 +224,7 @@ exclude:
   - purgecss.js
   - "*.config.js"
   - "package*.json"
+  - ".DS_Store"
 
 jekyll-archives:
   enabled: [categories, tags]

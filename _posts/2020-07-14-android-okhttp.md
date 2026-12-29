@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Android三方开源库之OkHttp源码分析
+description: "深入剖析 Android 主流网络库 OkHttp 的源码架构，跟踪请求分发与响应读取全流程，并重点解析责任链模式下的核心拦截器工作原理与流程总结。"
 tags: 源码分析
 categories: Android
 date: 2020-07-14
@@ -592,5 +593,5 @@ internal fun initExchange(chain: RealInterceptorChain): Exchange {
 
 最后用一张图，我们总结下整个工作流程：
 
-![image-20220904184914258](https://tva1.sinaimg.cn/large/e6c9d24ely1h5urmpj7scj210e0n0n0h.jpg)
+![OkHttp 请求分发与拦截器链工作流程图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5urmpj7scj210e0n0n0h.jpg)
 

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Android Framework源码分析之屏幕刷新机制以及Choreographer
+description: "解析 Android 屏幕刷新与卡顿掉帧原理，图文详解画面撕裂、VSync 垂直同步信号、双缓冲与三缓冲机制，以及 Choreographer 编舞者调度渲染帧的工作流程。"
 tags: 源码分析 framework
 categories: Android
 date: 2019-06-18
@@ -18,7 +19,7 @@ date: 2019-06-18
 
 - 撕裂（tearing）：一个画面的数据来自2个不同的帧，导致画面出现错误。
 
-  ![image-20220901165727092](https://tva1.sinaimg.cn/large/e6c9d24ely1h5r7jia213j20i1081aag.jpg)
+  ![屏幕画面撕裂 Tearing 示意图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5r7jia213j20i1081aag.jpg)
 
 我们都知道一个图形显示系统，往往涉及的这三部分：CPU、GPU、屏幕Display。它们的作用分别是：
 
@@ -38,7 +39,7 @@ date: 2019-06-18
 
 系统会在屏幕Display绘制完一帧之后发送一个垂直同步信号（Vsync），然后CPU和GPU就准备下一帧的内容，等待屏幕Display下一帧绘制完，又会发送一个垂直同步信号（Vsync）。如此反复，这样就保证了GPU的工作效率和屏幕Display保持同步，我们先来看下没有Vsync的情况：
 
-![image-20220901171603558](https://tva1.sinaimg.cn/large/e6c9d24ely1h5r82tyj17j20mi0abt99.jpg)
+![无 VSync 信号时的 CPU/GPU 与 Display 渲染时序图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5r82tyj17j20mi0abt99.jpg)
 
 这个图中有三个元素，Display 是显示屏幕，GPU 和 CPU 负责渲染帧数据，每个帧以方框表示，并以数字进行编号，如0、1、2等等
 
@@ -50,7 +51,7 @@ date: 2019-06-18
 
 我们可以从图中看出，是因为新的一帧开始的时候，CPU 在处理其他任务，并没有马上执行下一帧的任务，而等第2帧的数据准备好后，并不能马上显示需要等第3个Vsync信号到来才可以显示，这样第2个Vsync到来只能仍然显示第1帧的画面。所以我们看下引入Vsync后的情况：
 
-![image-20220901172355096](https://tva1.sinaimg.cn/large/e6c9d24ely1h5r8b00o8ij20oc0b2gm4.jpg)
+![引入 VSync 垂直同步后的渲染时序图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5r8b00o8ij20oc0b2gm4.jpg)
 
 引入了Vsync后，一旦VSync到来，立刻就开始执行下一帧的绘制工作，这样就可以大大降低Jank出现的概率。另外，Vsync引入后，要求绘制也只能在收到Vsync消息之后才能进行，因此，也就杜绝了另外一种极端情况的出现:CPU（GPU）一直不停的进行绘制，帧的生成速度高于屏幕的刷新速度，导致生成的帧不能被显示，只能丢弃，这样就出现了丢帧的情况，这样引入Vsync后，绘制的速度就和屏幕刷新的速度保持一致了。
 
@@ -68,11 +69,11 @@ date: 2019-06-18
 
 下面A和B分别代表两个缓冲区，它们不断地交换来正确显示画面。
 
-![image-20220901173223726](https://tva1.sinaimg.cn/large/e6c9d24ely1h5r8jtykssj20o60am74v.jpg)
+![双缓冲 Double Buffering 交替显示示意图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5r8jtykssj20o60am74v.jpg)
 
 而这时问题其实还没有解决，正如前面所说，如果 CPU/GPU性能不好，其帧率小于 Display 的帧率，就会出现下面的情况：
 
-![image-20220901173521800](https://tva1.sinaimg.cn/large/e6c9d24ely1h5r8mwrzfoj20n00afgmc.jpg)
+![CPU/GPU 帧率低于刷新率时的掉帧 Jank 示意图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5r8mwrzfoj20n00afgmc.jpg)
 
 当CPU/GPU的处理时间超过16.6ms时，第一个VSync到来时，缓冲区B中的数据还没有准备好，于是只能继续显示之前A缓冲区中的内容。而B完成后，又因为这时候没有VSync信号到来，所以它只能等待下一个信号的来临。于是在这一过程中，有一大段时间是被浪费的。当下一个VSync出现时，CPU/GPU马上执行操作，此时它可操作的buffer是A，相应的显示屏对应的就是B。这时看起来就是正常的。只不过由于执行时间仍然超过16ms，导致下一次应该执行的缓冲区交换又被推迟了——如此循环反复，便出现了越来越多的“Jank”，即我们所说的卡顿。很显然，第一次的Jank看起来是没有办法的，除非升级硬件配置来加快FPS。但是后面其他的Jank，我们其实有办法可以减少的，仔细分析原因，会发现主要是由于当前已经没有可用的buffer了，因为 A Buffer 被 Display 在使用。B Buffer 被 GPU 在使用，而一旦过了 VSync 时间点，CPU 就不能被触发以处理绘制工作了，其实主要就是提高CPU/GPU的利用率。
 
@@ -92,7 +93,7 @@ date: 2019-06-18
 
 而三缓存和Vsync垂直同步信号都是Android4.1以后引入的，该项目也被称为黄油计划（Project Butter）
 
-![image-20220901174342434](https://tva1.sinaimg.cn/large/e6c9d24ely1h5r8vloa5zj20n20aodgn.jpg)
+![三缓冲 Triple Buffering 与 VSync 渲染时序图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5r8vloa5zj20n20aodgn.jpg)
 
 ## Choreographer（编舞者）
 

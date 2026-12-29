@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Android源码之HandlerThread用法与原理
+description: "剖析 Android HandlerThread 的典型使用场景与源码实现，说明它如何通过内置 Looper 和消息队列简化子线程循环任务处理，并总结关键注意事项。"
 tags: 源码分析
 categories: Android
 date: 2015-07-26

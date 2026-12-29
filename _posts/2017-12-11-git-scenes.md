@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Git使用过程中的一些常见场景问题总结
+description: "汇总日常开发中的 17 个高频 Git 场景解决方案，覆盖 commit 修改与撤销、暂存区回滚、cherry-pick、conflict 冲突处理、rebase squash 整理及 bisect 定位问题。"
 tags: Git
 categories: Tools
 date: 2017-12-11
@@ -8,7 +9,7 @@ date: 2017-12-11
 
 之前在公司内部推Git，写了一份[git使用教程](https://devops.yuxingxin.com)，后来又在团队内部做了一次分享，内容是关于Git使用过程中经常会遇到的一些场景，并有了这份总结。
 
-### git基础
+## git基础
 
 基于feature的工作流
 
@@ -23,56 +24,56 @@ date: 2017-12-11
 
 更多详细查看上面教程链接
 
-### 场景
+## 场景
 
-#### 1. 本地已经存在的项目/分支与如何远程仓库关联
+### 1. 本地已经存在的项目/分支与如何远程仓库关联
 ```
 git remote add origin <your-repo-git-url>
 ```
-#### 2. 刚刚提交了的commit log发现错了，想修改
+### 2. 刚刚提交了的commit log发现错了，想修改
 ```
 git commit --amend -m "your new log"
 ```
-#### 3. 查看某次提交的日志和ID
+### 3. 查看某次提交的日志和ID
 ```
 git reflog
 ```
-#### 4. 查看某次提交的内容
+### 4. 查看某次提交的内容
 ```
 git show <commit_id>
 ```
-#### 5. 只是修改了工作区的文件，想恢复到原来修改前的样子
+### 5. 只是修改了工作区的文件，想恢复到原来修改前的样子
 ```
 git reset --hard HEAD
 git checkout -- <file_name>
 ```
-#### 6. 被修改的文件已经添加到了暂存区，想撤销添加
+### 6. 被修改的文件已经添加到了暂存区，想撤销添加
 ```
 git reset --mixed HEAD
 ```
-#### 7. 被修改的文件已经commit提交，想撤销提交
+### 7. 被修改的文件已经commit提交，想撤销提交
 ```
 git reset --soft HEAD^
 ```
-#### 8. 已经提交到远程主机的文件，想撤销
+### 8. 已经提交到远程主机的文件，想撤销
 ```
 git revert <commit_id>
 git revert HEAD
 ```
-#### 9. 已经开发一半的功能，但是没有开发完，这时候有个bug要紧急处理，需要放下手头的功能，赶去修改BUG
+### 9. 已经开发一半的功能，但是没有开发完，这时候有个bug要紧急处理，需要放下手头的功能，赶去修改BUG
 ```
 // 保存现场
 git stash  
 // 恢复现场
 git stash pop
 ```
-#### 10. 加入过历史版本的文件，因某些原因被删除了想恢复
+### 10. 加入过历史版本的文件，因某些原因被删除了想恢复
 ```
 git checkout <commit_id> -- <file_name>
 ```
 另外你也可以用reset命令来完成
 
-#### 11. 需要单独把多次提交中的某一次提交从你的分支迁移到另外一个分支上，即跨分支应用commit
+### 11. 需要单独把多次提交中的某一次提交从你的分支迁移到另外一个分支上，即跨分支应用commit
 ```
 git cherry-pick <commit_id>
 ```
@@ -98,7 +99,7 @@ $ git rebase master
 ```
 注意有些情况下使用cherry-pick会存在冲突，解决方法和我们平时合并分支遇到冲突一样。
 
-#### 12. 遇到文件冲突，可以手动解决，或者用你配置的工具解决，记得把文件标位resolved：add/rm
+### 12. 遇到文件冲突，可以手动解决，或者用你配置的工具解决，记得把文件标位resolved：add/rm
 如：常见的拉取同事的代码合并引起冲突
 ```
 1. 手动处理冲突
@@ -107,7 +108,7 @@ $ git rebase master
 当然也可以选择放弃合并：git merge --abort
 ```
 
-#### 13. 让自己本地分支上面的每一次提交日志变得更有意义，有时候需要我们选择有意义的提交日志信息合并上去
+### 13. 让自己本地分支上面的每一次提交日志变得更有意义，有时候需要我们选择有意义的提交日志信息合并上去
 
 比如我们在bugfix分支上面由于修改bug提交了很多次，修复好了之后，我们想把这些提交合并入我们的master分支
 ```
@@ -118,7 +119,7 @@ git commit -m "bug fixed"
 
 上面操作会将bugfix分支上的所有commit都合并为一个commit，并把它并入我们的master分支上去。这里还有一点需要注意的是：--squash含义代表的是本地内容与不使用该选项的合并结果相同，但是不提交，不移动HEAD指针，所以我们要另外多一条语句来移动我们的HEAD指针，即最后的commit。
 
-#### 14. 有时候需要整理我们本地的commits，可以使用Squash
+### 14. 有时候需要整理我们本地的commits，可以使用Squash
 
 ```
 git rebase -i <commit>
@@ -206,7 +207,7 @@ Successfully rebased and updated refs/heads/develop.
 
 最后可以用git log指令来验证commits是不是我们要变成的样子。
 
-#### 15. 多人协作开发项目，想知道某个文件的当前改动情况
+### 15. 多人协作开发项目，想知道某个文件的当前改动情况
 通常查问题时想知道某个文件的某部分代码是谁改动的，那么git blame 就派上用场了。
 ```
 git blame <file_name>
@@ -216,7 +217,7 @@ git blame <file_name>
 git blame -L <start_line>,<end_line> <file_name>
 ```
 
-#### 16. 执行push命令向多个仓库同时提交代码
+### 16. 执行push命令向多个仓库同时提交代码
 有时候会做代码备份，将代码保存在几个不同的Git代码管理平台，这时候就需要用到了
 
 ```
@@ -238,7 +239,7 @@ git blame -L <start_line>,<end_line> <file_name>
 
 如上 在remote处可以添加多个远程地址。
 
-#### 17. 从多次提交中快速定位某一次提交的bug
+### 17. 从多次提交中快速定位某一次提交的bug
 
 ```
 # 开始 bisect
@@ -260,6 +261,6 @@ $ git bisect good
 $ git bisect reset
 ```
 
-### 总结
+## 总结
 
 当然了，git的一些常见场景，还远不止这些，限于本人能力有限，如果你在平时的工作中遇到一些很实用的命令，也欢迎反馈给我，我好一并学习。更多的详细可以参考之前总结的一系列文档: https://devops.yuxingxin.com。 学习git命令是一件很有意思的事情，我想它能帮助使用git命令的人更好的理解这一代码管理工具，从而不至于犯一些低级错误，MobDevGroup网站上面也分享过几个学习命令的网站，可以供参考：https://mobdevgroup.com/tools/assistant

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Java多线程之线程同步锁机制
+description: "详解 Java 并发包中的显式锁与同步机制，包括 Lock 接口、ReentrantLock 重入锁、读写锁 ReadWriteLock、Condition 条件变量以及常用并发容器。"
 tags: 多线程
 categories: Java
 date: 2016-02-20

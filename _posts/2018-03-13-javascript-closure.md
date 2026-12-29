@@ -1,6 +1,7 @@
 ---
 layout: post
 title: JavaScript基础之闭包原理
+description: "从全局、函数与块级作用域出发，深入讲解 JavaScript 作用域链与闭包的产生原理、常见表现形式、内存泄漏与循环引用问题及 IIFE 等解决思路。"
 tags: closure
 categories: JavaScript
 date: 2018-03-13

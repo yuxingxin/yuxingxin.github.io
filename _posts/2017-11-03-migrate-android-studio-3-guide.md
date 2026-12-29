@@ -1,7 +1,8 @@
 ---
 layout: post
 title: Android Studio 和Gradle Plugin 3.0 迁移不完全指南
-tags: Android Studio
+description: "整理 Android Studio 3.0 与 Gradle Plugin 3.0 迁移指南，详解 variant-aware 依赖管理、风味维度声明、新依赖配置、AAPT2 默认启用、API 变更及 Java 8 支持。"
+tags: [Android Studio]
 categories: Android
 date: 2017-11-03
 ---

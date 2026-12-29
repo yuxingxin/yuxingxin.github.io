@@ -1,6 +1,7 @@
 ---
 layout: post
 title: 关于Code Review的一些思考总结
+description: "总结团队推行 Code Review 的实践经验与思考，涵盖如何落地开展评审、常见阻力与组织形式，以及代码规范、坏味道排查、Bug 预防与经验沉淀等核心审查内容。"
 tags: CodeReview
 categories: CodeStyle
 date: 2018-06-17

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Java并发编程之Callable、Future和FutureTask
+description: "详解 Java 并发编程中的 Callable、Future 与 FutureTask 核心概念、与 Runnable 的区别及实际使用示例，掌握带返回值的异步任务执行与结果获取方式。"
 tags: 并发编程
 categories: Java
 date: 2015-07-14

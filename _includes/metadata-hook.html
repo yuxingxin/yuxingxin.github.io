@@ -1,0 +1,45 @@
+{% if page.robots %}
+<meta name="robots" content="{{ page.robots }}">
+{% endif %}
+
+{% if page.layout == 'post' %}
+  {% if page.categories.size > 0 %}
+<meta property="article:section" content="{{ page.categories.first | xml_escape }}">
+  {% endif %}
+  {% for tag in page.tags %}
+<meta property="article:tag" content="{{ tag | xml_escape }}">
+  {% endfor %}
+{% endif %}
+
+{% if page.layout == 'post' or page.layout == 'category' or page.layout == 'tag' or page.collection == 'tabs' %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":{{ "首页" | jsonify }},"item":{{ "/" | absolute_url | jsonify }}}
+{%- if page.layout == 'post' -%}
+  {%- if page.categories.size > 0 -%}
+    {%- assign _bc_cat = page.categories.first -%}
+    {%- assign _bc_cat_slug = _bc_cat | slugify | url_encode -%}
+    {%- assign _bc_cat_url = '/categories/' | append: _bc_cat_slug | append: '/' | absolute_url -%}
+,{"@type":"ListItem","position":2,"name":{{ _bc_cat | jsonify }},"item":{{ _bc_cat_url | jsonify }}}
+,{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}
+  {%- else -%}
+,{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}
+  {%- endif -%}
+{%- elsif page.layout == 'category' -%}
+,{"@type":"ListItem","position":2,"name":{{ "文章分类" | jsonify }},"item":{{ "/categories/" | absolute_url | jsonify }}}
+,{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}
+{%- elsif page.layout == 'tag' -%}
+,{"@type":"ListItem","position":2,"name":{{ "文章标签" | jsonify }},"item":{{ "/tags/" | absolute_url | jsonify }}}
+,{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}
+{%- elsif page.collection == 'tabs' -%}
+,{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}
+{%- endif -%}
+]}
+</script>
+{% endif %}
+
+{% if page.url == '/about/' %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":{{ site.author.name | default: site.social.name | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"description":{{ page.description | default: site.description | jsonify }},"sameAs":{{ site.social.links | jsonify }}}
+</script>
+{% endif %}

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Android三方开源库之BlockCanary源码分析
+description: "结合源码剖析 Android 卡顿监控开源库 BlockCanary 的实现原理，了解其如何利用主线程 Looper 消息分发日志检测 16.6ms 掉帧卡顿并采集堆栈信息。"
 tags: 源码分析
 categories: Android
 date: 2020-03-05
@@ -444,4 +445,4 @@ private void parse(String cpuRate, String pidCpuRate) {
 
 最后用一张图总结其工作流程图：
 
-![image-20220902162859753](https://tva1.sinaimg.cn/large/e6c9d24ely1h5scc7hzxrj20xp0ojtbc.jpg)
+![BlockCanary 卡顿监控核心工作流程图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5scc7hzxrj20xp0ojtbc.jpg)

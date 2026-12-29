@@ -1,6 +1,7 @@
 ---
 layout: post
 title: JavaScript基础之数组常用操作实现
+description: "总结 JavaScript 数组高频算法与操作实现，对比 Set、indexOf/includes/filter 等去重方案，并详解 flat、递归、reduce、扩展运算符等 6 种数组扁平化技巧。"
 tags: Array
 categories: JavaScript
 date: 2018-03-19

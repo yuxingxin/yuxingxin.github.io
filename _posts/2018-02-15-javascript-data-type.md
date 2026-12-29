@@ -1,6 +1,7 @@
 ---
 layout: post
 title: JavaScript基础之数据类型及检测和转换
+description: "全面总结 JavaScript 的 8 种数据类型、typeof/instanceof/constructor/Object.prototype.toString 四种类型检测方法，以及显式与隐式类型转换规则。"
 tags: 数据类型
 categories: JavaScript
 date: 2018-02-15

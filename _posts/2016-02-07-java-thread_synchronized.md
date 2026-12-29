@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Java多线程之线程同步
+description: "深入讲解 Java 线程同步核心机制，涵盖 synchronized 同步锁、多线程死锁、volatile 可见性、CAS 自旋原理、ABA 问题及 Atomic 系列原子类实践。"
 tags: 多线程
 categories: Java
 date: 2016-02-07

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: JavaScript基础之发布-订阅模式EventEmitter的实现
+description: "讲解发布-订阅模式在前端的应用场景，对比 Node.js events 模块与 Vue EventBus，并从零手写一个轻量级浏览器端 EventEmitter 事件发射器。"
 tags: EventEmitter
 categories: JavaScript
 date: 2018-03-26

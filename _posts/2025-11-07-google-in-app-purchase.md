@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Google Play 应用内购最佳实践
+description: "基于 Google Play Billing Library 总结出海应用内购最佳实践，详述新购买流程、恢复购买与异常处理三大场景的客户端 API 调用、服务端验单及交易确认细节。"
 tags: 应用开发
 categories: Android
 date: 2025-11-07

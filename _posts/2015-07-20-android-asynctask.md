@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Android源码之AsyncTask用法与原理
+description: "结合源码分析 Android AsyncTask 的泛型参数、生命周期回调方法、线程池调度与 Handler 通信机制，全面理解异步任务执行与 UI 更新的底层原理。"
 tags: 源码分析
 categories: Android
 date: 2015-07-20

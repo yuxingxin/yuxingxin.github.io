@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Android Framework源码分析之Activity、Window、View之间的关系
+description: "结合源码剖析 Android 中 Activity、PhoneWindow 与 DecorView 三者之间的创建与层级关系，详解 setContentView、onResume 视图挂载及触摸事件分发机制。"
 tags: 源码分析 framework
 categories: Android
 date: 2019-05-27
@@ -340,7 +341,7 @@ protected ViewGroup generateLayout(DecorView decor) {
 
 紧接着PhoneWindow的setContentView方法往下看，通过mLayoutInflater.inflate(layoutResID, mContentParent)方法将我们自己创建的布局添加到mContentParent布局上。最后，它们的关系如下图：
 
-![image-20220831100418935](https://tva1.sinaimg.cn/large/e6c9d24ely1h5ppzc7y1zj20dz0jo752.jpg)
+![Android 中 Activity、PhoneWindow 与 DecorView 层级关系图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5ppzc7y1zj20dz0jo752.jpg)
 
 ## onResume
 

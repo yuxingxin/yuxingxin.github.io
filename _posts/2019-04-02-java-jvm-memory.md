@@ -1,6 +1,7 @@
 ---
 layout: post
 title: JVM内存区域以及内存管理
+description: "详解 JVM 运行时内存区域划分与管理机制，涵盖程序计数器、虚拟机栈、本地方法栈、堆及 Java 8 前后永久代向元空间演进的方法区变化与调优参数。"
 tags: JVM
 categories: Java
 date: 2019-04-02
@@ -12,11 +13,11 @@ JVM内存布局在Java8以及之后做了一些修改，方法区做了一些变
 
 Java8之前：
 
-![](https://tva1.sinaimg.cn/large/e6c9d24ely1h5et3mftrtj20tr0h60uu.jpg)
+![Java 8 之前 JVM 内存区域结构图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5et3mftrtj20tr0h60uu.jpg)
 
 Java8之后：
 
-![](https://tva1.sinaimg.cn/large/e6c9d24ely1h5et569uokj20s20guwgm.jpg)
+![Java 8 之后元空间 JVM 内存区域结构图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5et569uokj20s20guwgm.jpg)
 
 方法区的变化总结一下就是：
 
@@ -84,7 +85,7 @@ public static void main(java.lang.String[]);
 
 最后它的调优参数为：-Xss
 
-![image-20220822001204293](https://tva1.sinaimg.cn/large/e6c9d24ely1h5euaaeiyyj20rh0gywhm.jpg)
+![JVM 虚拟机栈与栈帧结构示意图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5euaaeiyyj20rh0gywhm.jpg)
 
 ## 本地方法栈
 

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: JavaScript基础之继承实现
+description: "系统对比 JavaScript 6 种经典继承实现方式，包括原型链、构造函数、组合、原型式、寄生式与寄生组合式继承，并解析 ES6 extends 语法糖的底层本质。"
 tags: 继承
 categories: JavaScript
 date: 2018-03-06
@@ -429,5 +430,5 @@ child.getName(); // 成功访问到父类的方法
 
 通过 Object.create 来划分不同的继承方式，最后的寄生式组合继承方式是通过组合继承改造之后的最优继承方式，而 extends 的语法糖和寄生组合继承的方式基本类似。
 
-![](https://tva1.sinaimg.cn/large/e6c9d24ely1h53un87lgpj21ce0i2juj.jpg)
+![JavaScript 各类继承方式演进与对比图](https://tva1.sinaimg.cn/large/e6c9d24ely1h53un87lgpj21ce0i2juj.jpg)
 

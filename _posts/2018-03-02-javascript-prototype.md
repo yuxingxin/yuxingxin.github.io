@@ -1,6 +1,7 @@
 ---
 layout: post
 title: JavaScript基础之原型与原型链的理解
+description: "通过代码示例与示意图深入理解 JavaScript 构造函数、prototype 原型对象与 __proto__ 原型链的关联关系及属性查找机制。"
 tags: prototype
 categories: JavaScript
 date: 2018-03-02
@@ -20,7 +21,7 @@ date: 2018-03-02
 
 举例代码如下：
 
-![](https://tva1.sinaimg.cn/large/e6c9d24ely1h540oksdc4j20u30f7wg8.jpg)
+![JavaScript 构造函数与 prototype 原型关系示意图](https://tva1.sinaimg.cn/large/e6c9d24ely1h540oksdc4j20u30f7wg8.jpg)
 
 ```javascript
 function Person() {
@@ -41,7 +42,7 @@ let person = new Person()；
 >
 > `person.__proto__ == Person.prototype` 
 
-![](https://tva1.sinaimg.cn/large/e6c9d24ely1h53za15qt9j20dk0ge756.jpg)
+![JavaScript 原型链查找与 __proto__ 关系图](https://tva1.sinaimg.cn/large/e6c9d24ely1h53za15qt9j20dk0ge756.jpg)
 
 我们来分析一下上面这张图：
 

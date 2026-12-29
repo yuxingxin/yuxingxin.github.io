@@ -1,13 +1,14 @@
 ---
 layout: post
 title: 关于fastlane已存在的证书复用问题
+description: "记录 iOS 团队协作中使用 fastlane match 复用已有发布证书的完整步骤，涵盖证书与私钥导出、App ID 与描述文件生成、新设备注册及双重验证处理。"
 tags: fastlane
 categories: iOS
 date: 2018-01-10
 ---
-### 前言
+## 前言
 iOS开发在团队项目协作中，面临着许许多的挑战，除了被大家诟病的nib文件和故事板以外，还有就是今天要说的证书管理问题，相信做过iOS开发的用户对fastlane已经不陌生了，它提供了很多有用的功能来帮助开发者从繁琐的重复性劳动中解脱出来，这里列举出一些：
-![](https://ws3.sinaimg.cn/large/006tNc79ly1fnbcmq6spkj30to0sbtag.jpg)
+![fastlane 常用工具集概览图](https://ws3.sinaimg.cn/large/006tNc79ly1fnbcmq6spkj30to0sbtag.jpg)
 * deliver: 上传截图, 元数据, app应用程序到App Store
 * supply: 上传Android app应用程序和元数据到Google Play
 * snapshot: 自动捕获iOS app应用程序本地截图
@@ -25,7 +26,7 @@ iOS开发在团队项目协作中，面临着许许多的挑战，除了被大�
 * scan: 最简单方式测试你的 iOS 和 Mac apps
 
 今天说的其实是match，我们知道，苹果公司在个人开发者账号上面对于证书的生成是有严格的数量限制的，`development` 和 `distribution`证书类型只能生成2个，所以如果按照fastlane每次build不同的target或者不同的Bundle ID的话，它都会重新去生成一个新的证书并以此生成对应的描述文件，这样以来，我们也只能最多同时用该开发者账号签名两个App安装在真机上，想用第三个就必须revoke掉以前生成的证书，当然了，一旦把证书revoke掉了，这也就意味着我们用该证书签名的App也不能在真机上面使用了。所以就得考虑一下，该如果复用现有证书。
-#### 1. 拿到你想要复用证书的ID
+### 1. 拿到你想要复用证书的ID
 关于这个证书ID，从钥匙串和openssl工具库中没有找到方法来取到，但是可以通过spaceship这个库来实现，下面是相关脚本：
 ```
 require 'spaceship'
@@ -37,27 +38,27 @@ Spaceship.certificate.all.each do |cert|
 end
 ```
 执行上面代码，会输出所有证书的相应信息，你可以从中找到你想复用的那个证书的ID。
-#### 2. 创建远程仓库来保存证书。
+### 2. 创建远程仓库来保存证书。
 建立一个远程仓库，并在该目录下创建`certs/distribution`和 `certs/development`目录，分别存放生产和开发环境下的相关证书文件。
-#### 3. 通过钥匙串导出你想要复用的那个证书
+### 3. 通过钥匙串导出你想要复用的那个证书
 导出对应的cer文件和p12文件。
-#### 4. 执行下面命令，导出私钥文件
+### 4. 执行下面命令，导出私钥文件
 ```
 openssl pkcs12 -nocerts -nodes -out key.pem -in certificate.p12
 ```
-#### 5. 生成最后需要的证书
+### 5. 生成最后需要的证书
 ```
 openssl aes-256-cbc -k <your_password> -in key.pem -out <cert_id>.p12 -a
 openssl aes-256-cbc -k <your_password> -in certificate.cer -out <cert_id>.cer -a
 ```
 这里的cert_id是上面我们保存的证书id，其中执行完上述步骤后，就生成了fastlane match想要的证书，当执行fastlane match development/adhoc/appstore命令后，match就不会在Apple Development Center重新生成证书了，而是用现有的。
 将证书分别放到对应的git仓库目录中，提交并推送到远程仓库。
-#### 6. 在开发者网站上面生成App ID
+### 6. 在开发者网站上面生成App ID
 ```
 fastlane produce -u <your@apple.id> -a <your_app_bundle_id> --skip_itc
 ```
 如果你的App需要在ITC（iTunes Connect）中创建，则移除`--skip_itc`选项。
-#### 7. 生成证书对应的描述文件
+### 7. 生成证书对应的描述文件
 ```
 fastlane match <type> 
 ```
@@ -79,7 +80,7 @@ fastlane match <type>
 > ：：：：
 > ：：：：
 
-### 关于注册新设备
+## 关于注册新设备
 
 在这之前我们都是通过开发者中心来添加和管理更新设备以及描述文件，有了fastlane提供的match命令则可以帮助我们做这些事情。
 **注册新设备**
@@ -123,7 +124,7 @@ fastlane match adhoc --force_for_new_devices
 这样以来，fastlane会重新更新描述文件并提交到我们的证书仓库。
 后面我们需要做的就是，只需重新打包，然后将包通过Airport安装到新的设备上就可以了，经测试以前用该描述文件打的包也可以安装到新设备上面去。
 
-### 关于Apple ID开启双重验证
+## 关于Apple ID开启双重验证
 
 如果开启双重验证，默认苹果会在新设备登录时，需要手动输入验证码，这时候如果是在CI上面构建，就会带来问题，此时我们可以通过以下方式解决：
 1. 访问[Apple ID网站](https://appleid.apple.com/),找到 安全 - App 专用密码，生成一个专用密码
@@ -138,7 +139,7 @@ export FASTLANE_SESSION=‘YOUR SESSION’
 ```
 
 
-### 参考
+## 参考
 1. [Simplify your life with fastlane match](https://macoscope.com/blog/simplify-your-life-with-fastlane-match/)
 2.  [register_devices - fastlane docs](https://docs.fastlane.tools/actions/register_devices/)
 3.  [match - fastlane docs](https://docs.fastlane.tools/actions/match/)

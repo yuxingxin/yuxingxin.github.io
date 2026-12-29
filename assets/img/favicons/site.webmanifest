@@ -1,15 +1,16 @@
 {
   "name": "yuxingxin",
   "short_name": "yuxingxin",
+  "description": "yuxingxin 的个人站点，独立 Builder 与 AI 探索者，专注从 0 到 1 打造产品与全栈技术实践",
   "icons": [
     {
-      "src": "/web-app-manifest-192x192.png",
+      "src": "/assets/img/favicons/web-app-manifest-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/web-app-manifest-512x512.png",
+      "src": "/assets/img/favicons/web-app-manifest-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

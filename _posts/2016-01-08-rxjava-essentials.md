@@ -1,6 +1,7 @@
 ---
 layout: post
 title: RxJava Essentials翻译总结
+description: "总结翻译《RxJava Essentials》中文版的过程与章节核心内容，涵盖 Observable、常用过滤/转换/组合操作符、Schedulers 线程调度及结合 Retrofit 的实践。"
 tags: RxJava
 categories: Android
 date: 2016-01-08

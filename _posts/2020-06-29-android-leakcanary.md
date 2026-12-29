@@ -1,12 +1,13 @@
 ---
 layout: post
 title: Android三方开源库之LeakCanary2.4源码分析
+description: "深入解析 LeakCanary 2.4 源码实现原理，从 Reference 与 ReferenceQueue 引用队列机制出发，梳理 Activity 与 Fragment 内存泄漏监听及自动检测流程。"
 tags: 源码分析
 categories: Android
 date: 2020-06-29
 ---
 
-LeanCanary内部主要使用了Reference以及ReferenceQueue配合来实现对象被回收时的监听，这是它的核心逻辑，因此我们先了解下这部分内容：
+LeakCanary内部主要使用了Reference以及ReferenceQueue配合来实现对象被回收时的监听，这是它的核心逻辑，因此我们先了解下这部分内容：
 
 ## Reference
 

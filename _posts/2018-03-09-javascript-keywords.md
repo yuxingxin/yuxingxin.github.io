@@ -1,6 +1,7 @@
 ---
 layout: post
 title: JavaScript基础之new、apply、call、bind实现原理
+description: "剖析 JavaScript 中 new、apply、call、bind 四个核心机制的原理与典型应用场景，并提供手写实现代码以加深对上下文绑定与对象创建过程的理解。"
 tags: 关键字
 categories: JavaScript
 date: 2018-03-09

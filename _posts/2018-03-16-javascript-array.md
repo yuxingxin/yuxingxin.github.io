@@ -1,6 +1,7 @@
 ---
 layout: post
 title: JavaScript基础之数组与类数组梳理
+description: "系统梳理 JavaScript 数组构造器 Array.of/Array.from、数组类型判断方式，以及会改变原数组与不改变原数组的常用 API 方法特性与易踩坑点。"
 tags: Array
 categories: JavaScript
 date: 2018-03-16

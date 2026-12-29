@@ -1,21 +1,22 @@
 ---
 layout: post
 title: Android磁盘缓存
+description: "介绍 Android 磁盘缓存方案 DiskLruCache 的工作原理与完整实践指南，覆盖缓存打开、写入、读取、移除、大小统计、关闭与清理等常见操作。"
 tags: cache
 categories: Android
 date: 2015-11-24
 ---
 
-### 1.概述
-在上一篇文章中简单介绍了[内存缓存](https://www.yuxingxin.com/2015/11/23/LruCache/)，其核心就是LruCache这个类，我们知道它的优点就是直接可以读取内存，当然速度就会很快，但是它同时也有下面不足的地方：
+## 1.概述
+在上一篇文章中简单介绍了[内存缓存](/posts/lru-cache/)，其核心就是LruCache这个类，我们知道它的优点就是直接可以读取内存，当然速度就会很快，但是它同时也有下面不足的地方：
 1. 手机内存空间十分有限，所以我们不能随意的设置内存缓存大小。
 2. 内存紧张时可能会优先被GC回收掉。
 3. 退出应用时就回收掉，不能离线存储数据
 
 基于以上原因，于是就有了磁盘缓存，Android开源届Jake大神为我们提供了一种解决方案:[DiskLruCache](https://github.com/JakeWharton/DiskLruCache),也是现在应用的最广泛的一种，并且已经获得谷歌官方认可。
 
-### 2.使用
-#### 打开缓存
+## 2.使用
+### 打开缓存
 通过源码我们可以看到DiskLruCache的构造方法时私有的，所以不能通过new的方法来获取到它的实例，但是作者给我们提供了一种方式来创建实例，通过调用open方法，其中的四个参数刚好与构造函数中的四个参数相吻合:
 1. directory指定缓存的目录
 2. appVersion指定应用程序的版本号
@@ -129,7 +130,7 @@ try {
 }  
 ```
 
-#### 存缓存到磁盘
+### 存缓存到磁盘
 这点类似SharePreferences,DiskLruCache给我们提供了一个内部类Editor，它用来完成针对缓存文件的读取、储存、删除、修改等等操作：通过调用实例的edit方法传入key值来把文件缓存到磁盘，然后针对函数返回的Editor实例调用commit方法完成最后的提交。
 ```
 mDiskLruCache.edit(key).commit();  
@@ -137,26 +138,26 @@ mDiskLruCache.flush();
 ```
 这里的key值我们一般使用MD5加密后的字符串来做唯一处理，当然也可以调用abort来放弃提交。
 
-#### 读取缓存文件
+### 读取缓存文件
 读取缓存文件通过get(key)方法来进行：
 ```
 InputStream is = mDiskLruCache.get(key).getInputStream(0);
 //TODO 然后再对流做进一步的处理
 ```
 
-#### 移除缓存
+### 移除缓存
 移除缓存调用remove(key)方法：
 ```
 mDiskLruCache.remove(key);
 ```
 
-#### 获取缓存大小
+### 获取缓存大小
 通过size()方法返回当前缓存路径下面所有缓存数据的字节数，以byte为单位。
 
-#### 关闭缓存
+### 关闭缓存
 调用close()方法，通常在界面销毁的时候调用
 
-#### 删除缓存
+### 删除缓存
 调用delete()方法,即可清除缓存
 
 

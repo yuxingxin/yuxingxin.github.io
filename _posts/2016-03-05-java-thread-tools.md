@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Java多线程之并发工具类
+description: "全面介绍 Java 并发编程常用工具类 CountDownLatch、CyclicBarrier 同步屏障、Semaphore 信号量互斥控制及 Exchanger 线程数据交换的典型应用场景。"
 tags: 多线程
 categories: Java
 date: 2016-03-05

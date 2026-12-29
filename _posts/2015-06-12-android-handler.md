@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Android线程间通信之Handle机制原理
+title: Android线程间通信之Handler机制原理
+description: "深入解析 Android Handler 消息机制源码，涵盖 Looper、MessageQueue、Handler 的构造与消息循环原理，帮助理解子线程向主线程发送消息并刷新 UI 的底层实现。"
 tags: Handler 源码分析
 categories: Android
 date: 2015-06-12

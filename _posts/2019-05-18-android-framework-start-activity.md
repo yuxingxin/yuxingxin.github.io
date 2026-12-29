@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Android Framework源码分析-Activity的启动过程
+description: "基于 Android Framework 源码逐层追踪 Activity 的完整启动流程，串联 Instrumentation、ActivityManagerService、ApplicationThread、ActivityThread 到 onResume 的关键调用链。"
 tags: 源码分析 framework
 categories: Android
 date: 2019-05-18
@@ -1133,7 +1134,7 @@ final void performResume(boolean followedByPause, String reason) {
 
 最后我们把这一启动过程用图梳理出来：
 
-![image-20220830200947970](https://tva1.sinaimg.cn/large/e6c9d24ely1h5p1v180x8j21bx0u07eq.jpg)
+![Android Framework Activity 启动流程时序图](https://tva1.sinaimg.cn/large/e6c9d24ely1h5p1v180x8j21bx0u07eq.jpg)
 
 涉及的类：
 
