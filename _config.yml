@@ -23,7 +23,7 @@ description: >- # used by seo meta and the atom feed
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
-url: "https://yuxingxin.github.io"
+url: "https://www.yuxingxin.com"
 
 github:
   username: yuxingxin # change to your GitHub username
@@ -48,7 +48,7 @@ social:
 
 author:
   name: yuxingxin
-  url: https://yuxingxin.github.io/about/
+  url: https://www.yuxingxin.com/about/
   twitter: yuxingxin
 
 logo: /assets/img/favicons/web-app-manifest-512x512.png
